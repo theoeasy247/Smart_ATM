@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart ATM · Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-shell">
+
+        <section class="auth-card">
+
+            <header class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+                </span>
+                <span class="brand-name">Smart ATM</span>
+            </header>
+
+            <h1 class="auth-title">Welcome back</h1>
+            <p class="auth-subtitle">Enter your Account ID and PIN to continue.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% if message %}
+                <div class="alert alert-error" role="alert">{{ message }}</div>
+            {% endif %}
+
+            <form method="POST" action="/" class="form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="field">
+                    <label for="account_id">Account ID</label>
+                    <input
+                        type="number"
+                        id="account_id"
+                        name="account_id"
+                        placeholder="e.g. 1024"
+                        min="1"
+                        inputmode="numeric"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="pin">ATM PIN</label>
+                    <div class="input-with-action">
+                        <input
+                            type="password"
+                            id="pin"
+                            name="pin"
+                            placeholder="••••"
+                            maxlength="4"
+                            inputmode="numeric"
+                            pattern="[0-9]{4}"
+                            title="Your 4-digit PIN"
+                            autocomplete="current-password"
+                            class="pin-input"
+                            required
+                        >
+                        <button type="button" class="toggle-visibility" data-target="pin" aria-label="Show PIN">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Log in</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create account</a>
+            </p>
+
+        </section>
+
+        <p class="footer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Secure ATM Simulation System
+        </p>
+
+    </main>
+
+</body>
+</html>
